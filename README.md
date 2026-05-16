@@ -1,60 +1,126 @@
 # Autonomous AI Operations Analyst
 
-An AI-powered operations monitoring platform that watches system metrics and logs, detects infrastructure anomalies, scores operational risk, and explains incidents in plain language for administrators.
+An AI-powered infrastructure monitoring and predictive incident analysis platform that watches system metrics and logs, detects operational anomalies, scores infrastructure risk, and explains incidents in plain language for administrators.
 
-The project combines a FastAPI intelligence backend, trained ML models, an optional local LLM explainer, and a React dashboard for live observability.
+The project combines a FastAPI intelligence backend, trained machine learning models, an optional local LLM explainer, and a React dashboard for real-time observability and operational intelligence.
+
+The platform is designed to simulate modern AIOps workflows by combining telemetry ingestion, ML-driven anomaly detection, fusion intelligence, alert orchestration, and AI-assisted incident explanation into a unified monitoring system.
+
+---
 
 ## AI Highlights
 
 | Capability | What it does |
 | --- | --- |
-| Log anomaly detection | Cleans incoming log lines, vectorizes them with TF-IDF, and flags suspicious behavior with an Isolation Forest model. |
-| Metric risk scoring | Converts CPU and memory pressure into normalized risk signals for real-time analysis. |
-| Fusion intelligence | Combines metric risk and log anomaly signals into one decision layer. |
-| AI incident explanations | Uses a local Ollama `mistral` model to generate short, practical admin-facing explanations. |
-| Alert orchestration | Raises high-risk alerts and can forward critical state to an ESP32 endpoint. |
-| Live operations UI | React dashboard polls backend history and visualizes CPU trends, anomalies, severity, incidents, and performance. |
+| Log anomaly detection | Cleans incoming log lines, vectorizes them using TF-IDF, and flags suspicious behavior using an Isolation Forest model. |
+| Metric risk scoring | Converts CPU and memory pressure into normalized operational risk signals. |
+| Fusion intelligence | Combines metric risk and log anomaly signals into a unified decision layer. |
+| Predictive operational analysis | Detects abnormal system behavior and predicts infrastructure instability before escalation. |
+| AI incident explanations | Uses a local Ollama `mistral` model to generate concise admin-facing operational explanations. |
+| Alert orchestration | Raises high-risk alerts and can optionally forward critical states to an ESP32 endpoint. |
+| Live operations dashboard | React dashboard visualizes telemetry history, anomalies, risk severity, incidents, and operational performance in real time. |
 
-## System Overview
+---
+
+## Key Features
+
+### Real-Time Infrastructure Monitoring
+- CPU, memory, and temperature telemetry tracking
+- Continuous operational telemetry ingestion
+- Infrastructure node simulation
+- Historical telemetry visualization
+- Live dashboard updates
+
+### AI & ML Intelligence
+- TF-IDF-based log vectorization
+- Isolation Forest anomaly detection
+- Predictive operational risk scoring
+- Rule-enhanced threat detection
+- Fusion intelligence decision engine
+- AI-generated operational explanations
+
+### Alerting & Automation
+- Dynamic severity classification
+- High-risk alert generation
+- ESP32 edge-device alert integration
+- Risk escalation workflows
+- Operational event orchestration
+
+### Interactive Dashboard
+- Live metrics visualization
+- CPU and risk trend graphs
+- Incident monitoring dashboard
+- Historical telemetry analysis
+- Real-time backend polling
+
+### Edge & Deployment Support
+- Optional ESP32 telemetry bridge
+- Local AI inference support with Ollama
+- Vercel + Render deployment compatibility
+- Environment-based backend configuration
+
+---
+
+## System Architecture
 
 ```text
-Telemetry Input
-  -> FastAPI /api/process
-  -> Metrics Analyzer + Log ML Predictor
-  -> Fusion Layer
-  -> Risk Decision Engine
-  -> AI Explanation Generator
-  -> Alerts + Dashboard History
-  -> React Operations Dashboard
+ESP32 Edge Device / Simulated Telemetry Nodes
+                    ↓
+        FastAPI Telemetry Ingestion Layer
+                    ↓
+     Metrics Analyzer + Log Intelligence Engine
+                    ↓
+     ML Risk Prediction + Anomaly Detection
+                    ↓
+        Fusion Intelligence Decision Layer
+                    ↓
+      AI Incident Explanation Generator
+                    ↓
+        Alert Orchestration & History Store
+                    ↓
+        React Operations Dashboard
 ```
+
+---
 
 ## Tech Stack
 
 | Layer | Tools |
 | --- | --- |
 | Backend | Python, FastAPI, Uvicorn |
-| ML | scikit-learn, joblib, TF-IDF, Isolation Forest |
-| AI explanation | Ollama with `mistral` |
+| ML & AI | scikit-learn, joblib, TF-IDF, Isolation Forest |
+| AI Explanation | Ollama with `mistral` |
 | Frontend | React, TypeScript, Vite, Tailwind CSS, shadcn/ui |
-| Charts/UI | Recharts, Radix UI, Lucide icons |
-| Hardware bridge | Optional ESP32 alert integration |
+| Charts & UI | Recharts, Radix UI, Lucide Icons |
+| Data Processing | Pandas, NumPy |
+| Deployment | Render, Vercel |
+| Edge / IoT | ESP32 telemetry integration |
+
+---
 
 ## Repository Structure
 
 ```text
 backend/
-  main.py                     FastAPI app and main telemetry pipeline
-  routes/                     Prediction and intelligence API routes
-  services/                   ML prediction, fusion, alerts, AI explanation
-  model/                      Serialized ML models and vectorizers
-  testing/                    Sample metrics and test utilities
+│
+├── main.py                     FastAPI app and telemetry pipeline
+├── routes/                     Prediction and intelligence API routes
+├── services/                   ML prediction, fusion, alerts, AI explanation
+├── model/                      Serialized ML models and vectorizers
+├── testing/                    Sample telemetry and smoke tests
+└── requirements.txt
 
 frontend/Edge-AI/
-  src/pages/                  Landing, dashboard, performance, incidents
-  src/hooks/                  Backend polling and live data mapping
-  src/components/             Layout, notifier, and UI components
-  package.json                Frontend scripts and dependencies
+│
+├── src/pages/                  Dashboard, incidents, performance pages
+├── src/hooks/                  Backend polling and telemetry mapping
+├── src/components/             Layout, notifier, and UI components
+├── public/
+├── package.json
+└── vite.config.ts
 ```
+
+---
 
 ## Core Backend Endpoints
 
@@ -69,6 +135,8 @@ frontend/Edge-AI/
 | `POST` | `/predict/predict` | Run log anomaly prediction |
 | `POST` | `/intelligence/analyze` | Run intelligence analysis route |
 
+---
+
 ## Example Telemetry Payload
 
 ```json
@@ -81,40 +149,68 @@ frontend/Edge-AI/
 }
 ```
 
+---
+
 ## Getting Started
 
-### 1. Backend
+### 1. Backend Setup
 
 ```bash
 cd backend
 python -m venv .venv
+
+# Windows
 .venv\Scripts\activate
+
+# Linux / macOS
+source .venv/bin/activate
+
 pip install -r requirements.txt
+
 uvicorn main:app --reload --host 127.0.0.1 --port 8081
 ```
 
-The backend will be available at `http://127.0.0.1:8081`.
+The backend will run on:
+
+```text
+http://127.0.0.1:8081
+```
+
+---
 
 ### 2. Optional AI Explanation Model
 
-Install and run Ollama, then pull the local model used by the explainer:
+Install and run Ollama, then pull the local model used by the AI explainer.
 
 ```bash
 ollama pull mistral
 ollama serve
 ```
 
-If Ollama is not running, the backend still returns pipeline results, but the AI explanation field will contain an error message.
+If Ollama is unavailable, the backend still returns telemetry intelligence results, but the AI explanation field will contain an error response.
 
-### 3. Frontend
+---
+
+### 3. Frontend Setup
 
 ```bash
 cd frontend/Edge-AI
+
 npm install
 npm run dev
 ```
 
-The frontend runs on `http://127.0.0.1:8080` and reads from `VITE_BACKEND_URL` when provided. By default it uses `http://127.0.0.1:8081`.
+The frontend runs on:
+
+```text
+http://127.0.0.1:8080
+```
+
+By default, the frontend reads telemetry from:
+
+```text
+http://127.0.0.1:8081
+```
 
 To override the backend URL:
 
@@ -122,37 +218,100 @@ To override the backend URL:
 VITE_BACKEND_URL=http://127.0.0.1:8081 npm run dev
 ```
 
+---
+
 ## How The Intelligence Pipeline Works
 
 1. A telemetry payload enters `/api/process`.
-2. CPU and memory are normalized into risk values.
-3. The log line is cleaned, vectorized, and checked by the anomaly model.
-4. Rule-based security keyword boosts catch obvious suspicious activity.
-5. The fusion layer combines metric risk and log risk.
-6. The decision engine classifies the system as `SAFE`, `WARNING`, or `CRITICAL`.
-7. The AI explainer converts the decision into an admin-friendly summary.
-8. High-risk decisions create alerts and can trigger an ESP32 alert endpoint.
-9. The dashboard polls process history and turns backend decisions into live UI signals.
+2. CPU and memory metrics are normalized into operational risk signals.
+3. Log lines are cleaned, vectorized, and evaluated using the anomaly detection model.
+4. Rule-based keyword boosts identify suspicious operational or security activity.
+5. Metric risk and log anomaly signals are combined in the fusion intelligence layer.
+6. The decision engine classifies operational severity as `SAFE`, `WARNING`, or `CRITICAL`.
+7. The AI explanation engine generates administrator-friendly incident summaries.
+8. High-risk decisions generate alerts and can optionally trigger ESP32 notifications.
+9. The dashboard continuously polls telemetry history and visualizes live operational intelligence.
+
+---
+
+## Operational Intelligence Flow
+
+The platform continuously ingests infrastructure telemetry and operational logs, transforming raw system activity into actionable operational intelligence.
+
+Incoming telemetry is normalized into risk signals while log events are vectorized and evaluated using trained anomaly detection models. These intelligence signals are fused into a unified operational severity score that determines whether infrastructure behavior is safe, degraded, or critical.
+
+When abnormal conditions are detected, the platform generates AI-assisted incident explanations, raises operational alerts, and streams live intelligence updates to the dashboard for administrators.
+
+This architecture simulates modern AIOps and predictive infrastructure monitoring workflows used in real-world operational environments.
+
+---
 
 ## Testing
 
-Backend smoke tests and sample metrics are available under `backend/testing`.
+Backend smoke tests and telemetry simulations are available under `backend/testing`.
+
+### Backend Tests
 
 ```bash
 cd backend
 python testing/run_tests.py
 ```
 
-Frontend tests can be run with:
+### Frontend Tests
 
 ```bash
 cd frontend/Edge-AI
 npm test
 ```
 
+---
+
+## Deployment Notes
+
+- Frontend is compatible with Vercel deployment
+- Backend is compatible with Render deployment
+- Environment-based backend configuration supported
+- Supports both local and cloud-hosted AI workflows
+- Optional local LLM inference using Ollama
+
+---
+
+## Real-World Use Cases
+
+- AI-powered infrastructure monitoring
+- DevOps and AIOps observability workflows
+- Predictive incident detection systems
+- Industrial IoT telemetry analysis
+- Edge AI operational monitoring
+- Smart infrastructure analytics
+- Autonomous operational intelligence platforms
+
+---
+
+## Future Enhancements
+
+- Multi-node distributed monitoring
+- Kubernetes telemetry integration
+- Root cause analysis engine
+- Grafana and Prometheus integration
+- Distributed log aggregation pipelines
+- Real-time notification integrations
+- Agentic auto-remediation workflows
+- Cloud infrastructure observability
+- Advanced LLM-powered incident summarization
+
+---
+
 ## Notes
 
-- Do not commit `node_modules`, build folders, virtual environments, or local cache files.
-- ML model files live in `backend/model` and are required for the predictor service.
-- The ESP32 alert URL in `backend/main.py` is optional and should be updated for your network if used.
-- This project is designed for demonstration, research, and prototype AI operations workflows.
+- Do not commit `node_modules`, virtual environments, build folders, or cache files.
+- ML model files inside `backend/model` are required for anomaly prediction services.
+- The ESP32 alert endpoint in `backend/main.py` is optional and should be updated for your network if used.
+- This project is intended for demonstration, research, AI systems experimentation, and prototype AIOps workflows.
+
+---
+
+## Author
+
+Aditya  
+Dayananda Sagar College of Engineering
