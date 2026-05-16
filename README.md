@@ -279,9 +279,11 @@ npm test
 
 ## Demo Video
 
-https://github.com/user-attachments/assets/ef574110-d8f3-472e-9fd1-787114f650d4
 
----
+
+https://github.com/user-attachments/assets/4644f6c3-ec17-4e58-a037-7bd511925ea8
+
+
 
 ## Real-World Use Cases
 
