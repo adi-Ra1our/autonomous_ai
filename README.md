@@ -1,3 +1,4 @@
+
 # Autonomous AI Operations Analyst
 
 An AI-powered infrastructure monitoring and predictive incident analysis platform that watches system metrics and logs, detects operational anomalies, scores infrastructure risk, and explains incidents in plain language for administrators.
@@ -273,6 +274,12 @@ npm test
 - Environment-based backend configuration supported
 - Supports both local and cloud-hosted AI workflows
 - Optional local LLM inference using Ollama
+
+---
+
+## Demo Video
+
+https://github.com/user-attachments/assets/ef574110-d8f3-472e-9fd1-787114f650d4
 
 ---
 
